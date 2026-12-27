@@ -1,0 +1,30 @@
+#!/bin/sh
+# Fox Linux - live-build auto/config (M1 skeleton)
+# Run inside an isolated Debian builder (container/chroot/CI). Do NOT run on Linux Mint host.
+
+set -eu
+
+lb config noauto \
+  --mode debian \
+  --distribution trixie \
+  --architectures amd64 \
+  --archive-areas "main contrib non-free non-free-firmware" \
+  --debian-installer none \
+  --bootappend-live "boot=live components hostname=foxlinux locales=pt_BR.UTF-8 keyboard-layouts=br quiet splash" \
+  --bootappend-live-failsafe "boot=live components memtest noapic noapm nodma nomce nosmp nosplash vga=788" \
+  --bootloaders "syslinux,grub-efi" \
+  --binary-images iso-hybrid \
+  --iso-application "Fox Linux" \
+  --iso-publisher "Fox Linux Project" \
+  --iso-volume "FOX_LINUX" \
+  --checksums sha256 \
+  --compression zstd \
+  --zsync false \
+  --apt-recommends false \
+  --apt-indices false \
+  --firmware-binary true \
+  --firmware-chroot true \
+  --memtest none \
+  --security true \
+  --updates true \
+  "${@}"

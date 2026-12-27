@@ -1,0 +1,31 @@
+# Build artifacts
+/output/
+/build/live-build/.build/
+/build/live-build/binary/
+/build/live-build/chroot/
+/build/live-build/cache/
+/build/live-build/*.iso
+*.iso
+*.img
+*.hybrid.iso
+
+# Logs
+/logs/
+*.log
+
+# Checksums (generated) keep release checksums in releases
+# SHA256SUMS
+
+# OS/editor junk
+.DS_Store
+Thumbs.db
+*~
+*.swp
+.vscode/
+.idea/
+
+# Secrets
+.env
+*.key
+*.pem
+id_rsa*

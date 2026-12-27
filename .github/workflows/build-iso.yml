@@ -1,0 +1,78 @@
+name: Build ISO (M1)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'build/**'
+      - 'fox-terminal/**'
+      - 'config/**'
+      - '.github/workflows/build-iso.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: debian:trixie
+    steps:
+      - name: Install dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            live-build debootstrap squashfs-tools xorriso \
+            grub-pc-bin grub-efi-amd64-bin grub-efi-ia32-bin \
+            mtools dosfstools isolinux syslinux-common \
+            git ca-certificates curl findutils
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare live-build config
+        working-directory: build/live-build
+        run: |
+          lb clean --purge || true
+          bash auto/config
+
+      - name: Copy hooks, packages and includes
+        run: |
+          mkdir -p build/live-build/config/hooks/normal
+          cp -v build/hooks/normal/*.hook.chroot build/live-build/config/hooks/normal/
+          chmod +x build/live-build/config/hooks/normal/*.hook.chroot
+          mkdir -p build/live-build/config/package-lists
+          cp -v build/package-lists/*.list.chroot build/live-build/config/package-lists/
+          mkdir -p build/live-build/config/includes.chroot
+          if [ -d build/includes.chroot ]; then cp -rv build/includes.chroot/. build/live-build/config/includes.chroot/; fi
+          mkdir -p build/live-build/config/includes.chroot/opt/fox/fox-terminal/configuration build/live-build/config/includes.chroot/opt/fox/fox-terminal/commands
+          cp -v fox-terminal/configuration/* build/live-build/config/includes.chroot/opt/fox/fox-terminal/configuration/
+          cp -v fox-terminal/commands/fox build/live-build/config/includes.chroot/opt/fox/fox-terminal/commands/
+
+      - name: Build ISO
+        working-directory: build/live-build
+        run: |
+          lb build 2>&1 | tee ../../output-build.log
+
+      - name: Collect artifacts
+        run: |
+          mkdir -p output
+          mv -v build/live-build/*.iso output/ 2>/dev/null || true
+          mv -v build/live-build/*.contents output/ 2>/dev/null || true
+          mv -v build/live-build/*.files output/ 2>/dev/null || true
+          mv -v build/live-build/*.packages output/ 2>/dev/null || true
+          cp -v output-build.log output/ || true
+          cd output
+          if ls *.iso >/dev/null 2>&1; then
+            sha256sum *.iso > SHA256SUMS
+            ls -lh
+            cat SHA256SUMS
+          else
+            echo "NO ISO PRODUCED"
+            exit 1
+          fi
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fox-linux-iso
+          path: output/*
+          if-no-files-found: error
