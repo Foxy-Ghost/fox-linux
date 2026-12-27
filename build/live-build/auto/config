@@ -18,7 +18,7 @@ lb config noauto \
   --iso-publisher "Fox Linux Project" \
   --iso-volume "FOX_LINUX" \
   --checksums sha256 \
-  --compression zstd \
+  --compression gzip \
   --zsync false \
   --apt-recommends false \
   --apt-indices false \
