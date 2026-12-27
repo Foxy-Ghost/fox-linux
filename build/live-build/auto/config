@@ -1,5 +1,5 @@
 #!/bin/sh
-# Fox Linux - live-build auto/config (M1 skeleton)
+# Fox Linux - live-build auto/config (M1)
 # Run inside an isolated Debian builder (container/chroot/CI). Do NOT run on Linux Mint host.
 
 set -eu

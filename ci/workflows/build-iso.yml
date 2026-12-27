@@ -9,12 +9,14 @@ on:
       - 'fox-terminal/**'
       - 'config/**'
       - '.github/workflows/build-iso.yml'
+      - 'ci/workflows/build-iso.yml'
 
 jobs:
   build:
     runs-on: ubuntu-latest
     container:
       image: debian:trixie
+      options: --privileged
     steps:
       - name: Install dependencies
         run: |
@@ -34,8 +36,9 @@ jobs:
           lb clean --purge || true
           bash auto/config
 
-      - name: Copy hooks, packages and includes
+      - name: Sync hooks, packages and includes into config/
         run: |
+          # live-build reads these from build/live-build/config/
           mkdir -p build/live-build/config/hooks/normal
           cp -v build/hooks/normal/*.hook.chroot build/live-build/config/hooks/normal/
           chmod +x build/live-build/config/hooks/normal/*.hook.chroot
@@ -46,6 +49,11 @@ jobs:
           mkdir -p build/live-build/config/includes.chroot/opt/fox/fox-terminal/configuration build/live-build/config/includes.chroot/opt/fox/fox-terminal/commands
           cp -v fox-terminal/configuration/* build/live-build/config/includes.chroot/opt/fox/fox-terminal/configuration/
           cp -v fox-terminal/commands/fox build/live-build/config/includes.chroot/opt/fox/fox-terminal/commands/
+
+      - name: Show config tree (debug)
+        run: |
+          echo "== config tree =="
+          find build/live-build/config -maxdepth 4 -type f | sort
 
       - name: Build ISO
         working-directory: build/live-build

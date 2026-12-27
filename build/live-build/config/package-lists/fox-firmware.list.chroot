@@ -1,0 +1,7 @@
+# Firmware (as available in Debian repos)
+firmware-linux-free
+firmware-linux-nonfree
+firmware-misc-nonfree
+firmware-amd-graphics
+firmware-realtek
+firmware-atheros

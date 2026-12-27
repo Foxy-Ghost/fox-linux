@@ -27,20 +27,20 @@ cd "$BUILD_DIR"
 lb clean --purge || true
 bash auto/config
 
-mkdir -p config/hooks/normal config/package-lists
+# Sync into config/ paths that live-build actually reads
+mkdir -p config/hooks/normal config/package-lists config/includes.chroot
 cp -v "$ROOT_DIR"/build/hooks/normal/*.hook.chroot config/hooks/normal/
 chmod +x config/hooks/normal/*.hook.chroot
 cp -v "$ROOT_DIR"/build/package-lists/*.list.chroot config/package-lists/
-
-# Includes (system files placed into chroot)
 if [ -d "$ROOT_DIR/build/includes.chroot" ]; then
-  mkdir -p config/includes.chroot
   cp -rv "$ROOT_DIR/build/includes.chroot/." config/includes.chroot/
 fi
-# Ensure fox terminal files are present
 mkdir -p config/includes.chroot/opt/fox/fox-terminal/configuration config/includes.chroot/opt/fox/fox-terminal/commands
 cp -v "$ROOT_DIR"/fox-terminal/configuration/* config/includes.chroot/opt/fox/fox-terminal/configuration/
 cp -v "$ROOT_DIR"/fox-terminal/commands/fox config/includes.chroot/opt/fox/fox-terminal/commands/
+
+echo "== config tree =="
+find config -maxdepth 4 -type f | sort
 
 lb build 2>&1 | tee "$OUT_DIR/build.log"
 
