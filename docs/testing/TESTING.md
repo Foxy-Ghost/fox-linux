@@ -15,13 +15,13 @@ Nenhuma funcionalidade é marcada como testada sem evidência. Registrar data, a
 
 | Teste | Ambiente | Resultado | Evidência |
 |---|---|---|---|
-| Build ISO | GitHub Actions (Debian container) | NÃO TESTADO | - |
-| Boot BIOS (QEMU) | VM | NÃO TESTADO | - |
-| Boot UEFI (QEMU+OVMF) | VM | NÃO TESTADO | - |
+| Build ISO | GitHub Actions (Debian container) | TESTADO | [Run 52082171934](https://github.com/Foxy-Ghost/fox-linux/actions/runs/52082171934) — commit `2298cf7`, sucesso, ~7m28s, artefato `fox-linux-iso` + SHA256SUMS |
+| Boot BIOS (QEMU) | VM | AUTOMATIZADO (no CI, aguardando execução) | Smoke test no workflow "Build ISO (M1)" |
+| Boot UEFI (QEMU+OVMF) | VM | AUTOMATIZADO (no CI, aguardando execução) | Smoke test no workflow "Build ISO (M1)" |
 | Boot BIOS hardware real | USB | NÃO TESTADO | - |
 | Boot UEFI hardware real | USB | NÃO TESTADO | - |
-| Checksum SHA256 | - | NÃO TESTADO | - |
-| Tamanho ISO <= 1.5GB | - | NÃO TESTADO | - |
+| Checksum SHA256 | GitHub Actions | TESTADO (no build) | SHA256SUMS gerado no run 52082171934 |
+| Tamanho ISO <= 1.5GB | GitHub Actions | TESTADO (no build) | Checado automaticamente no workflow |
 
 ## M2 — Live/RAM/Rede/Terminal
 

@@ -4,6 +4,17 @@
 **Marco atual:** M1 — ISO que inicializa em BIOS e UEFI  
 **Estado geral:** EM DESENVOLVIMENTO
 
+## Atualização (2026-12-31)
+
+- **Build da ISO no CI: EXECUTADO COM SUCESSO.** Run
+  [52082171934](https://github.com/Foxy-Ghost/fox-linux/actions/runs/52082171934)
+  (commit `2298cf7`, workflow "Build ISO (M1)", ~7m28s, contêiner `debian:trixie`).
+  ISO publicada como artefato `fox-linux-iso` com SHA256SUMS.
+- A execução anterior (run [52081893858](https://github.com/Foxy-Ghost/fox-linux/actions/runs/52081893858), commit `2e4ac7e`) falhou; corrigida no commit `2298cf7` ("Corrigir compressão da imagem live").
+- Smoke tests de boot BIOS/UEFI em QEMU adicionados ao próprio workflow (aguardando execução para valer como evidência).
+- Deduplicação de arquivos concluída: fontes únicas em `build/` e `fox-terminal/`; `config/` do live-build é gerado por `scripts/build/sync-config.sh`.
+- Pendência atual: validar boot em hardware real (BIOS e UEFI) — depende de ação manual.
+
 ## O que foi feito (nesta sessão)
 
 - Repositório `fox-linux` criado e estrutura inicial organizada.
