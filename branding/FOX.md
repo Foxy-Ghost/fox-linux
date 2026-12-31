@@ -30,7 +30,12 @@ Tema: **escuro com destaque laranja**, inspirado na raposa.
 
 Renderizado em gradiente laranja: orelhas `220` → queixo `166`.
 
-### Mini raposa (login do console, `/etc/issue`)
+### Mini raposa (referência; não usada no `/etc/issue`)
+
+> O agetty processa escapes em `/etc/issue` e consome barras invertidas
+> ("\ " desaparece) — arte com `\` não renderiza no prompt de login.
+> O `/etc/issue` usa texto limpo; a raposa vive no banner do bash e no
+> `/etc/motd` (renderizados sem processamento de escapes).
 
 ```
    /\   /\     Fox Linux

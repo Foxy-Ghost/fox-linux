@@ -11,7 +11,11 @@
   (commit `2298cf7`, workflow "Build ISO (M1)", ~7m28s, contêiner `debian:trixie`).
   ISO publicada como artefato `fox-linux-iso` com SHA256SUMS.
 - A execução anterior (run [52081893858](https://github.com/Foxy-Ghost/fox-linux/actions/runs/52081893858), commit `2e4ac7e`) falhou; corrigida no commit `2298cf7` ("Corrigir compressão da imagem live").
-- Smoke tests de boot BIOS/UEFI em QEMU adicionados ao próprio workflow (aguardando execução para valer como evidência).
+- **Boot BIOS e UEFI VALIDADOS no QEMU (CI).** Run
+  [52922317227](https://github.com/Foxy-Ghost/fox-linux/actions/runs/52922317227):
+  os dois smoke tests bootam a ISO completa até "foxlinux login:" no console
+  serial. Causa raiz do primeiro fracasso corrigida: menus com `timeout 0`
+  esperavam ENTER para sempre (isolinux e GRUB) — auto-boot de 5s agora.
 - Deduplicação de arquivos concluída: fontes únicas em `build/` e `fox-terminal/`; `config/` do live-build é gerado por `scripts/build/sync-config.sh`.
 - Pendência atual: validar boot em hardware real (BIOS e UEFI) — depende de ação manual.
 

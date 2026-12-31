@@ -15,13 +15,27 @@ Nenhuma funcionalidade é marcada como testada sem evidência. Registrar data, a
 
 | Teste | Ambiente | Resultado | Evidência |
 |---|---|---|---|
-| Build ISO | GitHub Actions (Debian container) | TESTADO | [Run 52082171934](https://github.com/Foxy-Ghost/fox-linux/actions/runs/52082171934) — commit `2298cf7`, sucesso, ~7m28s, artefato `fox-linux-iso` + SHA256SUMS |
-| Boot BIOS (QEMU) | VM | AUTOMATIZADO (no CI, aguardando execução) | Smoke test no workflow "Build ISO (M1)" |
-| Boot UEFI (QEMU+OVMF) | VM | AUTOMATIZADO (no CI, aguardando execução) | Smoke test no workflow "Build ISO (M1)" |
+| Build ISO | GitHub Actions (Debian container) | TESTADO | [Run 52082171934](https://github.com/Foxy-Ghost/fox-linux/actions/runs/52082171934) (build isolado) e [Run 52922317227](https://github.com/Foxy-Ghost/fox-linux/actions/runs/52922317227) (build + smoke tests) — sucesso |
+| Boot BIOS (QEMU) | VM | VALIDADO | [Run 52922317227](https://github.com/Foxy-Ghost/fox-linux/actions/runs/52922317227) — smoke test: boot completo até "foxlinux login:" no console serial (log `serial-bios.log` no artefato `fox-linux-serial-logs`) |
+| Boot UEFI (QEMU+OVMF) | VM | VALIDADO | [Run 52922317227](https://github.com/Foxy-Ghost/fox-linux/actions/runs/52922317227) — smoke test: boot completo até "foxlinux login:" no console serial (log `serial-uefi.log` no artefato) |
 | Boot BIOS hardware real | USB | NÃO TESTADO | - |
 | Boot UEFI hardware real | USB | NÃO TESTADO | - |
-| Checksum SHA256 | GitHub Actions | TESTADO (no build) | SHA256SUMS gerado no run 52082171934 |
-| Tamanho ISO <= 1.5GB | GitHub Actions | TESTADO (no build) | Checado automaticamente no workflow |
+| Checksum SHA256 | GitHub Actions | TESTADO (no build) | SHA256SUMS gerado em cada run do workflow |
+| Tamanho ISO <= 1.5GB | GitHub Actions | TESTADO (no build) | Checado automaticamente no workflow (895 MB no run 52919850098) |
+
+### Registro de boot (M1) — run 52922317227 (2026-12-31)
+
+```
+Data: 2026-12-31
+Marco: M1
+Teste: Smoke test de boot BIOS e UEFI (QEMU, TCG)
+Ambiente: GitHub Actions, contêiner debian:trixie, QEMU 9.x (BIOS) + OVMF (UEFI)
+Resultado: PASSOU (os dois)
+Evidência: run 52922317227; logs seriais serial-bios.log / serial-uefi.log
+  terminam em "foxlinux login:" após boot systemd completo
+Observações: exige timeout de auto-boot nos menus (corrigido em cc31695;
+  isolinux timeout 0 e GRUB sem timeout esperavam ENTER para sempre)
+```
 
 ## M2 — Live/RAM/Rede/Terminal
 
