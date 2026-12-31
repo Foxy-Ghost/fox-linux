@@ -3,6 +3,8 @@ live-boot
 live-config
 live-config-systemd
 systemd-sysv
+# Kernel explícito (não depender de defaults do live-build)
+linux-image-amd64
 sudo
 bash
 locales
@@ -40,6 +42,12 @@ btrfs-progs
 xfsprogs
 lvm2
 cryptsetup
+# Ferramentas de resgate/diagnóstico
+testdisk
+nvme-cli
+ethtool
+# Transferência de arquivos em cenário de resgate (sem servidor sshd)
+openssh-client
 rsync
 htop
 file
