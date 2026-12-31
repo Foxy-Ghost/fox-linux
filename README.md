@@ -34,11 +34,12 @@ fox-linux/
 ├── docs/           # Arquitetura, instalação, segurança, hardware, testes, decisões
 ├── build/          # Configurações live-build, listas de pacotes, hooks, scripts
 ├── fox-terminal/   # Comandos fox e configuração do terminal
+├── branding/       # Logo, arte ASCII, paleta de cores
 ├── scripts/        # Build, sync de config, validação
 └── .github/        # Workflows CI (build da ISO + smoke tests de boot)
 ```
 
-Diretórios planejados para marcos futuros: `installer/` (M4–M6), `desktop/` (M3), `branding/`, `tests/`.
+Diretórios planejados para marcos futuros: `installer/` (M4–M6), `desktop/` (M3), `tests/`.
 
 ## Como obter a ISO
 

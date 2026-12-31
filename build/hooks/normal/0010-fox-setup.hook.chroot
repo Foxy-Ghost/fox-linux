@@ -47,6 +47,22 @@ SUPPORT_URL="https://github.com/Foxy-Ghost/fox-linux/issues"
 BUG_REPORT_URL="https://github.com/Foxy-Ghost/fox-linux/issues"
 OSR
 
+# /etc/issue — raposa no prompt de login do console
+# (\n = hostname e \l = tty, expandidos pelo agetty)
+cat > /etc/issue << 'ISSUE'
+   /\   /\     Fox Linux
+  ( o   o )    \n on \l
+   \ \_/ /
+    `---'
+ISSUE
+
+# /etc/motd — dica rápida pós-login
+cat > /etc/motd << 'MOTD'
+Fox Linux 0.1.0-dev (M1) — Debian 13 (trixie) — uso live por USB
+
+Comandos: fox help | fox system | fox hardware | fox network | fox storage
+MOTD
+
 # Install fox terminal config for root/skel
 mkdir -p /etc/skel
 if [ -f /opt/fox/fox-terminal/configuration/bashrc.fox.sh ]; then
