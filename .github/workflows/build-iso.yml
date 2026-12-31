@@ -7,9 +7,8 @@ on:
     paths:
       - 'build/**'
       - 'fox-terminal/**'
-      - 'config/**'
+      - 'scripts/build/**'
       - '.github/workflows/build-iso.yml'
-      - 'ci/workflows/build-iso.yml'
 
 jobs:
   build:
@@ -25,6 +24,7 @@ jobs:
             live-build debootstrap squashfs-tools xorriso \
             grub-pc-bin grub-efi-amd64-bin grub-efi-ia32-bin \
             mtools dosfstools isolinux syslinux-common \
+            qemu-system-x86 ovmf \
             git ca-certificates curl findutils
 
       - name: Checkout
@@ -36,24 +36,8 @@ jobs:
           lb clean --purge || true
           bash auto/config
 
-      - name: Sync hooks, packages and includes into config/
-        run: |
-          # live-build reads these from build/live-build/config/
-          mkdir -p build/live-build/config/hooks/normal
-          cp -v build/hooks/normal/*.hook.chroot build/live-build/config/hooks/normal/
-          chmod +x build/live-build/config/hooks/normal/*.hook.chroot
-          mkdir -p build/live-build/config/package-lists
-          cp -v build/package-lists/*.list.chroot build/live-build/config/package-lists/
-          mkdir -p build/live-build/config/includes.chroot
-          if [ -d build/includes.chroot ]; then cp -rv build/includes.chroot/. build/live-build/config/includes.chroot/; fi
-          mkdir -p build/live-build/config/includes.chroot/opt/fox/fox-terminal/configuration build/live-build/config/includes.chroot/opt/fox/fox-terminal/commands
-          cp -v fox-terminal/configuration/* build/live-build/config/includes.chroot/opt/fox/fox-terminal/configuration/
-          cp -v fox-terminal/commands/fox build/live-build/config/includes.chroot/opt/fox/fox-terminal/commands/
-
-      - name: Show config tree (debug)
-        run: |
-          echo "== config tree =="
-          find build/live-build/config -maxdepth 4 -type f | sort
+      - name: Sync sources into config/
+        run: bash scripts/build/sync-config.sh
 
       - name: Build ISO
         working-directory: build/live-build
@@ -78,9 +62,84 @@ jobs:
             exit 1
           fi
 
+      - name: Check ISO size (max 1.5 GB)
+        run: |
+          SIZE=$(stat -c %s output/*.iso)
+          LIMIT=1610612736  # 1.5 GiB
+          echo "ISO size: $SIZE bytes (limit $LIMIT)"
+          if [ "$SIZE" -gt "$LIMIT" ]; then
+            echo "ERRO: ISO excede 1.5 GB" >&2
+            exit 1
+          fi
+
       - name: Upload ISO artifact
         uses: actions/upload-artifact@v4
         with:
           name: fox-linux-iso
           path: output/*
           if-no-files-found: error
+
+      # ---- Smoke test de boot (M1) ----
+      # Boota a ISO completa em QEMU e valida até o prompt de login no console
+      # serial. O console=ttyS0 vem do bootappend-live (auto/config); sem isso
+      # o boot em modo headless não é observável.
+
+      - name: Smoke test - Boot BIOS (QEMU)
+        run: |
+          set -x
+          timeout 420 qemu-system-x86_64 \
+            -m 2048 \
+            -cdrom output/*.iso \
+            -boot d \
+            -display none \
+            -serial file:serial-bios.log \
+            -no-reboot \
+            -nic none || true
+          echo "== Últimas linhas (BIOS) =="
+          tail -n 20 serial-bios.log || true
+          if grep -q "Kernel panic" serial-bios.log; then
+            echo "ERRO: Kernel panic no boot BIOS" >&2
+            exit 1
+          fi
+          if ! grep -q "login:" serial-bios.log; then
+            echo "ERRO: prompt de login não alcançado no boot BIOS" >&2
+            exit 1
+          fi
+          echo "PASS: boot BIOS chegou ao login"
+
+      - name: Smoke test - Boot UEFI (QEMU + OVMF)
+        run: |
+          set -x
+          OVMF=/usr/share/ovmf/OVMF.fd
+          if [ ! -f "$OVMF" ]; then
+            OVMF=/usr/share/OVMF/OVMF.fd
+          fi
+          timeout 420 qemu-system-x86_64 \
+            -m 2048 \
+            -bios "$OVMF" \
+            -cdrom output/*.iso \
+            -display none \
+            -serial file:serial-uefi.log \
+            -no-reboot \
+            -nic none || true
+          echo "== Últimas linhas (UEFI) =="
+          tail -n 20 serial-uefi.log || true
+          if grep -q "Kernel panic" serial-uefi.log; then
+            echo "ERRO: Kernel panic no boot UEFI" >&2
+            exit 1
+          fi
+          if ! grep -q "login:" serial-uefi.log; then
+            echo "ERRO: prompt de login não alcançado no boot UEFI" >&2
+            exit 1
+          fi
+          echo "PASS: boot UEFI chegou ao login"
+
+      - name: Upload serial logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fox-linux-serial-logs
+          path: |
+            serial-bios.log
+            serial-uefi.log
+          if-no-files-found: ignore

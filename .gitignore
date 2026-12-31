@@ -4,6 +4,7 @@
 /build/live-build/binary/
 /build/live-build/chroot/
 /build/live-build/cache/
+/build/live-build/config/
 /build/live-build/*.iso
 *.iso
 *.img
