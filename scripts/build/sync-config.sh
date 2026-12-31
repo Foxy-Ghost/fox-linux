@@ -21,5 +21,11 @@ cp -v "$ROOT_DIR"/build/package-lists/*.list.chroot "$CONFIG/package-lists/"
 cp -v "$ROOT_DIR"/fox-terminal/configuration/* "$CONFIG/includes.chroot/opt/fox/fox-terminal/configuration/"
 cp -v "$ROOT_DIR"/fox-terminal/commands/fox "$CONFIG/includes.chroot/opt/fox/fox-terminal/commands/"
 
+# Bootloaders: overrides de config (auto-boot timeout, etc.)
+if [ -d "$ROOT_DIR/build/bootloaders" ]; then
+  mkdir -p "$CONFIG/bootloaders"
+  cp -rv "$ROOT_DIR"/build/bootloaders/. "$CONFIG/bootloaders/"
+fi
+
 echo "== config/ sincronizado =="
 find "$CONFIG" -maxdepth 4 -type f | sort
