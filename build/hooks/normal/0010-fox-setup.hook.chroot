@@ -47,6 +47,24 @@ SUPPORT_URL="https://github.com/Foxy-Ghost/fox-linux/issues"
 BUG_REPORT_URL="https://github.com/Foxy-Ghost/fox-linux/issues"
 OSR
 
+# /etc/issue — texto limpo no prompt de login do console.
+# (\n = hostname e \l = tty, expandidos pelo agetty)
+# NOTA: o agetty processa escapes no issue e consome barras invertidas
+# ("\ " vira nada) — arte ASCII com "\" não renderiza aqui. A raposa fica
+# no banner do bash (renderizado por printf, sem processamento).
+cat > /etc/issue << 'ISSUE'
+Fox Linux 0.1.0-dev (M1) — Debian 13 (trixie)
+
+uso live por USB — \n on \l
+ISSUE
+
+# /etc/motd — dica rápida pós-login
+cat > /etc/motd << 'MOTD'
+Fox Linux 0.1.0-dev (M1) — Debian 13 (trixie) — uso live por USB
+
+Comandos: fox help | fox system | fox hardware | fox network | fox storage
+MOTD
+
 # Install fox terminal config for root/skel
 mkdir -p /etc/skel
 if [ -f /opt/fox/fox-terminal/configuration/bashrc.fox.sh ]; then

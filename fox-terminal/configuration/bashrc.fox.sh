@@ -16,7 +16,7 @@ HISTSIZE=1000
 HISTFILESIZE=2000
 shopt -s checkwinsize
 
-# Prompt (Fox theme): 🦊 user@host:path $  (root shows #)
+# Prompt (Fox theme)
 force_color_prompt=yes
 if [ "${EUID:-$(id -u)}" -eq 0 ]; then
   FOX_SYMBOL='#'
@@ -30,7 +30,16 @@ FOX_WHITE='\[\033[0;37m\]'
 FOX_BLUE='\[\033[1;34m\]'
 FOX_RESET='\[\033[0m\]'
 
-export PS1="${FOX_ORANGE}🦊 \u${FOX_WHITE}@${FOX_ORANGE}\h${FOX_WHITE}:${FOX_BLUE}\w${FOX_WHITE} ${FOX_SYMBOL} ${FOX_RESET}"
+# Glifo da raposa: emoji não renderiza no console do Linux (tty),
+# então usamos "»" (raposa olhando para a direita) no console e 🦊 em
+# terminais gráficos (Openbox/M3).
+if [ "${TERM:-}" = "linux" ]; then
+  FOX_GLYPH="${FOX_ORANGE}»${FOX_RESET}"
+else
+  FOX_GLYPH="${FOX_ORANGE}🦊${FOX_RESET}"
+fi
+
+export PS1="${FOX_GLYPH} ${FOX_ORANGE}\u${FOX_WHITE}@${FOX_ORANGE}\h${FOX_WHITE}:${FOX_BLUE}\w${FOX_WHITE} ${FOX_SYMBOL} ${FOX_RESET}"
 
 # Core colors
 export CLICOLOR=1
@@ -67,19 +76,20 @@ export LESS_TERMCAP_ue=$'\e[0m'
 export LESS_TERMCAP_us=$'\e[1;34m'
 export GROFF_NO_SGR=1
 
-# Fox banner (interactive only)
+# Fox banner (interactive only) — raposa em gradiente laranja
 fox_banner() {
-  echo -e "\033[1;38;5;208m"
-  cat << 'BANNER'
-    /\   /\
-   {  `---'  }
-   {  O   O  }   FOX LINUX
-   ~~>  V  <~~   Terminal
-    \  \|/  /
-     `-----'
-BANNER
-  echo -e "\033[0;37m  Sistema Live de administração e diagnóstico\033[0m"
-  echo ""
+  # Gradiente: orelhas claras -> focinho escuro (256 cores)
+  local g1=$'\033[38;5;220m' g2=$'\033[38;5;214m' g3=$'\033[38;5;208m' \
+        g4=$'\033[38;5;202m' g5=$'\033[38;5;166m'
+  local t=$'\033[1;37m' d=$'\033[0;37m' r=$'\033[0m'
+  printf '%s\n' \
+    "${g1}   /\   /\   ${r}    ${g3}F O X   L I N U X${r}" \
+    "${g2}  /  \ /  \  ${r}    ${d}sistema live de resgate${r}" \
+    "${g3} |  (o o)  | ${r}" \
+    "${g4}  \  \_/  /  ${r}" \
+    "${g5}   \`-----'   ${r}" \
+    " ${d}0.1.0-dev (M1) — digite ${t}fox help${d} para os comandos${r}" \
+    ''
 }
 
 # Show banner once per session

@@ -33,15 +33,13 @@ Distribuição Linux própria, baseada no Debian, com identidade visual própria
 fox-linux/
 ├── docs/           # Arquitetura, instalação, segurança, hardware, testes, decisões
 ├── build/          # Configurações live-build, listas de pacotes, hooks, scripts
-├── installer/      # Instalador Fox USB (core/ui/particionamento/persistência)
 ├── fox-terminal/   # Comandos fox e configuração do terminal
-├── desktop/        # Openbox, tint2, temas, ícones, wallpapers
-├── branding/       # Logo, ASCII, assets
-├── config/         # Boot, rede, locale, sistema
-├── tests/          # Testes unitários/integração/boot/instalador/hardware
-├── scripts/        # Validação, build, release, manutenção
-└── .github/        # Workflows CI
+├── branding/       # Logo, arte ASCII, paleta de cores
+├── scripts/        # Build, sync de config, validação
+└── .github/        # Workflows CI (build da ISO + smoke tests de boot)
 ```
+
+Diretórios planejados para marcos futuros: `installer/` (M4–M6), `desktop/` (M3), `tests/`.
 
 ## Como obter a ISO
 

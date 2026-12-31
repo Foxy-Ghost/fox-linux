@@ -15,5 +15,16 @@ Formato baseado em Keep a Changelog (adaptado).
 - Workflow GitHub Actions para validação de scripts.
 - .gitignore e LICENSE (MIT).
 
+### Corrigido
+- Deduplicação: fontes únicas em `build/` e `fox-terminal/`; sync de config unificado em `scripts/build/sync-config.sh`; diretório `ci/` removido.
+- README: árvore de diretórios reflete o estado real (planejados marcados separadamente).
+- STATUS/TESTING: evidência do build de ISO no CI registrada (run 52082171934, sucesso).
+
+### Adicionado (2026-12-31)
+- Smoke tests de boot BIOS/UEFI (QEMU/OVMF) no workflow de build, com logs seriais como artefato.
+- Checagem automática de tamanho da ISO (<= 1.5 GB) no CI.
+- Pacotes: `linux-image-amd64` explícito, `testdisk`, `nvme-cli`, `ethtool`, `openssh-client`.
+- Console serial (`console=ttyS0`) no bootappend-live para observabilidade no QEMU.
+
 ### Estado
-- M1 EM DESENVOLVIMENTO — ISO ainda não construída/testada.
+- M1 EM DESENVOLVIMENTO — ISO construída no CI com sucesso; boot BIOS/UEFI automatizado no CI; validação em hardware real pendente.
