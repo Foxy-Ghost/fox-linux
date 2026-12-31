@@ -27,20 +27,8 @@ cd "$BUILD_DIR"
 lb clean --purge || true
 bash auto/config
 
-# Sync into config/ paths that live-build actually reads
-mkdir -p config/hooks/normal config/package-lists config/includes.chroot
-cp -v "$ROOT_DIR"/build/hooks/normal/*.hook.chroot config/hooks/normal/
-chmod +x config/hooks/normal/*.hook.chroot
-cp -v "$ROOT_DIR"/build/package-lists/*.list.chroot config/package-lists/
-if [ -d "$ROOT_DIR/build/includes.chroot" ]; then
-  cp -rv "$ROOT_DIR/build/includes.chroot/." config/includes.chroot/
-fi
-mkdir -p config/includes.chroot/opt/fox/fox-terminal/configuration config/includes.chroot/opt/fox/fox-terminal/commands
-cp -v "$ROOT_DIR"/fox-terminal/configuration/* config/includes.chroot/opt/fox/fox-terminal/configuration/
-cp -v "$ROOT_DIR"/fox-terminal/commands/fox config/includes.chroot/opt/fox/fox-terminal/commands/
-
-echo "== config tree =="
-find config -maxdepth 4 -type f | sort
+# Sync sources into config/ (single sync implementation, shared with CI)
+bash "$ROOT_DIR/scripts/build/sync-config.sh"
 
 lb build 2>&1 | tee "$OUT_DIR/build.log"
 

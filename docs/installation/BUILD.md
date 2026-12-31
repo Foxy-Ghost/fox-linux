@@ -19,23 +19,19 @@ sudo apt-get install -y \
 
 ## Construir a ISO (dentro de contêiner Debian)
 
+O caminho recomendado é o script auxiliar, que executa `lb config`, sincroniza as fontes (`build/`, `fox-terminal/`) em `config/` e roda `lb build`:
+
 ```bash
 git clone https://github.com/Foxy-Ghost/fox-linux.git
-cd fox-linux/build/live-build
-sudo lb clean --purge || true
-sudo bash auto/config
-sudo lb build
-```
-
-A ISO gerada deve ser copiada para `../../output/` e acompanhada de `SHA256SUMS`.
-
-## Script auxiliar
-
-```bash
+cd fox-linux
 ./scripts/build/build-iso.sh
 ```
 
-(O script verifica se está em ambiente isolado antes de prosseguir.)
+A ISO gerada é movida para `output/` acompanhada de `SHA256SUMS`.
+
+> **Importante:** não rode `lb build` manualmente sem antes rodar
+> `scripts/build/sync-config.sh` — as fontes vivem em `build/` e `fox-terminal/`,
+> e o `config/` do live-build é sempre gerado por sincronização (não versionado).
 
 ## CI (GitHub Actions)
 
