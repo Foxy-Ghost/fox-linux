@@ -25,6 +25,8 @@ Formato baseado em Keep a Changelog (adaptado).
 - Checagem automática de tamanho da ISO (<= 1.5 GB) no CI.
 - Pacotes: `linux-image-amd64` explícito, `testdisk`, `nvme-cli`, `ethtool`, `openssh-client`.
 - Console serial (`console=ttyS0`) no bootappend-live para observabilidade no QEMU.
+- Auto-boot de 5s nos menus BIOS/UEFI (overrides em `build/bootloaders/`).
+- Logo oficial (raposa minimalista, `branding/logo.png`) e README redesenhado com badges e roadmap.
 
 ### Estado
 - M1 EM DESENVOLVIMENTO — ISO construída no CI com sucesso; boot BIOS/UEFI automatizado no CI; validação em hardware real pendente.
