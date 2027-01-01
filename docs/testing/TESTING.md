@@ -48,7 +48,7 @@ Observações: exige timeout de auto-boot nos menus (corrigido em cc31695;
 | Ethernet | VALIDAÇÃO MANUAL PENDENTE | - |
 | Wi-Fi (nmtui) | VALIDAÇÃO MANUAL PENDENTE | - |
 | `fox` comandos | IMPLEMENTADO; verificação em hardware pendente | `fox-terminal/commands/fox` |
-| toram até o login | AUTOMATIZADO (no CI, aguardando execução) | Smoke test "toram (M2)" no workflow |
+| toram até o login | VALIDADO | [Run 53122710250](https://github.com/Foxy-Ghost/fox-linux/actions/runs/53122710250) — log `serial-toram.log`: `Copying whole medium to RAM` → boot completo até "foxlinux login:" |
 | toram + remoção do USB | VALIDAÇÃO MANUAL PENDENTE | - |
 | Consumo de memória | VALIDAÇÃO MANUAL PENDENTE | - |
 
