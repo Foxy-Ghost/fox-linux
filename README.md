@@ -13,14 +13,14 @@
 [![licença](https://img.shields.io/badge/licen%C3%A7a-MIT-F97316)](LICENSE)
 [![ISO](https://img.shields.io/badge/ISO-%E2%89%A4%201.5%20GB-24292e)](docs/installation/BUILD.md)
 
-```
-   /\   /\      F O X   L I N U X
-  /  \ /  \     sistema live de resgate
- |  (o o)  |
-  \  \_/  /
-   `-----'
-```
 
+   /\   /\ 
+  /  \ /  \   
+  F O X   L I N U X
+   \     /
+    \   / sistema live de resgate
+     \ /
+      ● 
 Boot · Diagnóstico · Manutenção · Recuperação — em pt_BR, sem enfeites, sem Android.
 
 </div>
