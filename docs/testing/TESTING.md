@@ -39,17 +39,18 @@ Observações: exige timeout de auto-boot nos menus (corrigido em cc31695;
 
 ## M2 — Live/RAM/Rede/Terminal
 
-| Teste | Resultado |
-|---|---|
-| Root autenticado | NÃO TESTADO |
-| Senha incorreta recusada | NÃO TESTADO |
-| Bash + prompt Fox | NÃO TESTADO |
-| UTF-8/ABNT2 | NÃO TESTADO |
-| Ethernet | NÃO TESTADO |
-| Wi-Fi (nmtui) | NÃO TESTADO |
-| `fox` comandos | NÃO TESTADO |
-| toram + remoção do USB | NÃO TESTADO |
-| Consumo de memória | NÃO TESTADO |
+| Teste | Resultado | Evidência |
+|---|---|---|
+| Root autenticado | IMPLEMENTADO (fox-firstboot); VALIDAÇÃO MANUAL PENDENTE | `fox-terminal/firstboot/fox-firstboot.sh` |
+| Senha vazia recusada após definição | VALIDAÇÃO MANUAL PENDENTE | - |
+| Bash + prompt Fox | VALIDAÇÃO MANUAL PENDENTE (banner verificado em shell local) | - |
+| UTF-8/ABNT2 | VALIDAÇÃO MANUAL PENDENTE | - |
+| Ethernet | VALIDAÇÃO MANUAL PENDENTE | - |
+| Wi-Fi (nmtui) | VALIDAÇÃO MANUAL PENDENTE | - |
+| `fox` comandos | IMPLEMENTADO; verificação em hardware pendente | `fox-terminal/commands/fox` |
+| toram até o login | AUTOMATIZADO (no CI, aguardando execução) | Smoke test "toram (M2)" no workflow |
+| toram + remoção do USB | VALIDAÇÃO MANUAL PENDENTE | - |
+| Consumo de memória | VALIDAÇÃO MANUAL PENDENTE | - |
 
 ## M3 — Desktop (opcional)
 

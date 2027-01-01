@@ -6,6 +6,13 @@ Formato baseado em Keep a Changelog (adaptado).
 
 ## [Unreleased]
 
+### Adicionado (2027-01-01 — M2)
+- fox-firstboot: senha de root obrigatória no primeiro login interativo (sem senha fixa).
+- Entrada "toram" (carrega na RAM; USB removível) nos menus BIOS e UEFI.
+- Smoke test de toram no CI (boot com cópia do sistema para a RAM até o login).
+- `fox version` lê a versão do `/etc/os-release`; `fox network` sugere `nmtui`.
+- ROADMAP/TESTING/ARCHITECTURE/STATUS atualizados para o estado M2.
+
 ### Adicionado
 - Estrutura inicial do repositório `fox-linux`.
 - Documentação base: README, STATUS, ROADMAP, ARCHITECTURE, INSTALLER, BUILD, TESTING, SECURITY.

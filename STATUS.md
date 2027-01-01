@@ -19,6 +19,15 @@
 - Deduplicação de arquivos concluída: fontes únicas em `build/` e `fox-terminal/`; `config/` do live-build é gerado por `scripts/build/sync-config.sh`.
 - Pendência atual: validar boot em hardware real (BIOS e UEFI) — depende de ação manual.
 
+## Atualização (2027-01-01 — M2 em desenvolvimento)
+
+- **M2 iniciado:** fox-firstboot (senha de root obrigatória no primeiro login
+  interativo), entrada `toram` nos menus BIOS/UEFI, smoke test de toram no CI,
+  `fox version` lendo `/etc/os-release` e `fox network` sugerindo `nmtui`.
+- Rede (NetworkManager/wpa_supplicant/nmtui) já vem no ISO desde o M1/M2.
+- Pendências M2: validação manual de senha root, Wi-Fi e remoção do USB no
+  hardware de referência.
+
 ## O que foi feito (nesta sessão)
 
 - Repositório `fox-linux` criado e estrutura inicial organizada.

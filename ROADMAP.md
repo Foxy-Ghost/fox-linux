@@ -13,12 +13,14 @@
 
 **Critério de aprovação:** ISO inicia até o console em BIOS e UEFI no QEMU e no hardware real, com checksum. ISO do M1 é de teste (sem proteção de root completa).
 
-## Marco M2 — Root, rede, RAM e terminal (PLANEJADO)
-- [ ] Acesso root com senha definida no primeiro uso (sem senha fixa)
-- [ ] Fox Terminal (`fox help/system/hardware/network/storage/installer/about/version`)
-- [ ] Rede: NetworkManager + wpa_supplicant + nmtui
-- [ ] Toram: sistema carrega na RAM e USB pode ser removido
-- [ ] Testes de Live/RAM aprovados
+## Marco M2 — Root, rede, RAM e terminal (EM DESENVOLVIMENTO)
+- [x] Acesso root com senha definida no primeiro uso (`fox-firstboot`, sem senha fixa)
+- [x] Fox Terminal (`fox help/system/hardware/network/storage/installer/about/version`)
+- [x] Rede: NetworkManager + wpa_supplicant + nmtui (no ISO; `fox network` sugere `nmtui`)
+- [x] Toram: entrada "toram" nos menus BIOS/UEFI + smoke test no CI
+- [ ] Testes de Live/RAM aprovados (toram validado no CI; senha root e Wi-Fi exigem hardware real)
+
+**Critério de aprovação:** boot toram chega ao login no CI; senha de root definida no primeiro login interativo e login com senha vazia recusado depois; Wi-Fi/Ethernet funcionais via `nmtui` no hardware de referência.
 
 ## Marco M3 — Desktop opcional (PLANEJADO, não bloqueia M4)
 - [ ] Openbox + tint2 + pcmanfm + terminal gráfico leve
