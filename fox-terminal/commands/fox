@@ -27,7 +27,11 @@ USAGE
 }
 
 cmd_version() {
-  echo "Fox Linux ${VERSION}"
+  if [ -r /etc/os-release ]; then
+    # shellcheck disable=SC1091
+    . /etc/os-release
+  fi
+  echo "Fox Linux ${VERSION:-0.1.0-dev}"
 }
 
 cmd_about() {
@@ -38,6 +42,8 @@ administração, manutenção, diagnóstico e recuperação.
 
 Interface padrão: console (root autenticado)
 Desktop opcional: Openbox (startx)
+Modo RAM: boot com a entrada "toram" no menu (USB pode ser removido)
+Rede: nmtui (Wi-Fi/Ethernet via NetworkManager)
 ABOUT
 }
 
@@ -77,6 +83,10 @@ cmd_network() {
     resolvectl status 2>/dev/null | sed -n '1,40p' || true
   else
     cat /etc/resolv.conf 2>/dev/null || true
+  fi
+  if command -v nmtui >/dev/null 2>&1; then
+    echo
+    echo "Configurar Wi-Fi/Ethernet: nmtui"
   fi
 }
 

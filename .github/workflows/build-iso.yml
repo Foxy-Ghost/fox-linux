@@ -134,6 +134,36 @@ jobs:
           fi
           echo "PASS: boot UEFI chegou ao login"
 
+      # M2: valida o modo toram — live-boot copia o squashfs para a RAM
+      # (boot via kernel direto com toram no append; ISO anexada como mídia)
+      - name: Smoke test - toram (M2)
+        run: |
+          set -x
+          mkdir -p /tmp/foxboot
+          xorriso -osirrox on -indev output/*.iso -extract /live /tmp/foxboot/live >/dev/null 2>&1
+          ls -la /tmp/foxboot/live
+          timeout 480 qemu-system-x86_64 \
+            -m 3072 \
+            -kernel /tmp/foxboot/live/vmlinuz \
+            -initrd /tmp/foxboot/live/initrd.img \
+            -append "boot=live components hostname=foxlinux locales=pt_BR.UTF-8 keyboard-layouts=br console=ttyS0,115200n8 toram" \
+            -cdrom output/*.iso \
+            -display none \
+            -serial file:serial-toram.log \
+            -no-reboot \
+            -nic none || true
+          echo "== Últimas linhas (toram) =="
+          tail -n 20 serial-toram.log || true
+          if grep -q "Kernel panic" serial-toram.log; then
+            echo "ERRO: Kernel panic no boot toram" >&2
+            exit 1
+          fi
+          if ! grep -q "login:" serial-toram.log; then
+            echo "ERRO: prompt de login não alcançado no boot toram" >&2
+            exit 1
+          fi
+          echo "PASS: boot toram chegou ao login"
+
       - name: Upload serial logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -142,4 +172,5 @@ jobs:
           path: |
             serial-bios.log
             serial-uefi.log
+            serial-toram.log
           if-no-files-found: ignore

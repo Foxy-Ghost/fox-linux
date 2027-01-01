@@ -24,7 +24,8 @@ Fox Linux é uma distribuição baseada no Debian 13 (Trixie), AMD64/x86_64, con
 
 ### Bootloader (M1)
 - GRUB para BIOS Legacy e UEFI, gerado pelo live-build.
-- Entradas: boot Live (padrão), boot com `toram`, opções de segurança/recuperação.
+- Entradas: boot Live (padrão), boot com `toram` (M2 — carrega na RAM; USB pode ser removido), failsafe.
+- Auto-boot após 5 segundos no menu (BIOS e UEFI).
 - Opções não implementadas não aparecem como funcionais.
 
 ### Kernel e firmware (M1/M2)
@@ -50,6 +51,13 @@ Fox Linux é uma distribuição baseada no Debian 13 (Trixie), AMD64/x86_64, con
 - Bash com PS1 personalizado, banner ASCII, cores tema Fox.
 - Comandos: `fox help|system|hardware|network|storage|installer|about|version`.
 - Comandos executam ação real ou informam claramente "não implementado".
+- `fox network` sugere `nmtui` para configurar Wi-Fi/Ethernet.
+
+### fox-firstboot (M2)
+- `/etc/profile.d/fox-firstboot.sh`: no primeiro login interativo de root, se a
+  senha ainda não estiver definida, exige `passwd root` em loop até sucesso.
+- Sem senha fixa, sem senha no repositório; senha vazia deixa de funcionar
+  após a definição. Login não-root só recebe aviso.
 
 ### Desktop (M3, opcional)
 - Openbox + tint2 + pcmanfm + terminal gráfico leve.
