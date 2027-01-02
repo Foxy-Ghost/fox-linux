@@ -54,11 +54,14 @@ Observações: exige timeout de auto-boot nos menus (corrigido em cc31695;
 
 ## M3 — Desktop (opcional)
 
-| Teste | Resultado |
-|---|---|
-| Openbox inicia (startx) | NÃO TESTADO |
-| Menu/barra funcionam | NÃO TESTADO |
-| Retorno ao console | NÃO TESTADO |
+| Teste | Resultado | Evidência |
+|---|---|---|
+| Pacotes desktop na ISO | AUTOMATIZADO (no CI, aguardando execução) | Step "Check desktop packages (M3)" no workflow |
+| Openbox inicia (startx, usuário fox) | VALIDAÇÃO MANUAL PENDENTE | - |
+| Menu/barra/wallpaper funcionam | VALIDAÇÃO MANUAL PENDENTE | - |
+| Ações administrativas pedem sudo | VALIDAÇÃO MANUAL PENDENTE | - |
+| Retorno ao console | VALIDAÇÃO MANUAL PENDENTE | - |
+| fox: senha padrão trocada no 1º login | VALIDAÇÃO MANUAL PENDENTE | `fox-firstboot.sh` |
 
 ## M4 — Persistência
 

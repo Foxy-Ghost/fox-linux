@@ -25,6 +25,17 @@ cp -v "$ROOT_DIR"/fox-terminal/commands/fox "$CONFIG/includes.chroot/opt/fox/fox
 mkdir -p "$CONFIG/includes.chroot/etc/profile.d"
 cp -v "$ROOT_DIR"/fox-terminal/firstboot/fox-firstboot.sh "$CONFIG/includes.chroot/etc/profile.d/fox-firstboot.sh"
 
+# Desktop (M3): skel do Openbox/tint2/GTK + wallpaper
+if [ -d "$ROOT_DIR/desktop/skel" ]; then
+  mkdir -p "$CONFIG/includes.chroot/etc/skel/.config"
+  cp -v "$ROOT_DIR"/desktop/skel/.xinitrc "$CONFIG/includes.chroot/etc/skel/.xinitrc"
+  cp -rv "$ROOT_DIR"/desktop/skel/.config/. "$CONFIG/includes.chroot/etc/skel/.config/"
+fi
+if [ -f "$ROOT_DIR/desktop/wallpaper/fox-wallpaper.png" ]; then
+  mkdir -p "$CONFIG/includes.chroot/usr/share/backgrounds/fox"
+  cp -v "$ROOT_DIR"/desktop/wallpaper/fox-wallpaper.png "$CONFIG/includes.chroot/usr/share/backgrounds/fox/"
+fi
+
 # Bootloaders: overrides de config (auto-boot timeout, etc.)
 if [ -d "$ROOT_DIR/build/bootloaders" ]; then
   mkdir -p "$CONFIG/bootloaders"

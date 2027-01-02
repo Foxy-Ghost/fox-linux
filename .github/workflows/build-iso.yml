@@ -79,6 +79,17 @@ jobs:
           path: output/*
           if-no-files-found: error
 
+      - name: Check desktop packages (M3)
+        run: |
+          set -e
+          for p in openbox tint2 pcmanfm lxterminal xinit feh; do
+            if ! grep -q "^${p}$" output/live-image-amd64.packages; then
+              echo "ERRO: pacote do desktop ausente: $p" >&2
+              exit 1
+            fi
+          done
+          echo "PASS: pacotes do desktop (M3) presentes na ISO"
+
       # ---- Smoke test de boot (M1) ----
       # Boota a ISO completa em QEMU e valida até o prompt de login no console
       # serial. O console=ttyS0 vem do bootappend-live (auto/config); sem isso

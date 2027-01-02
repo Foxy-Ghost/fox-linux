@@ -22,10 +22,14 @@
 
 **Critério de aprovação:** boot toram chega ao login no CI; senha de root definida no primeiro login interativo e login com senha vazia recusado depois; Wi-Fi/Ethernet funcionais via `nmtui` no hardware de referência.
 
-## Marco M3 — Desktop opcional (PLANEJADO, não bloqueia M4)
-- [ ] Openbox + tint2 + pcmanfm + terminal gráfico leve
-- [ ] Início manual (`startx`), sessão gráfica sem root
-- [ ] Tema Fox (escuro/laranja)
+## Marco M3 — Desktop opcional (EM DESENVOLVIMENTO, não bloqueia M4)
+- [x] Openbox + tint2 + pcmanfm + lxterminal (no ISO; lista `fox-desktop`)
+- [x] Início manual (`startx`) como usuário comum (`fox`, criado pelo live-config)
+- [x] Tema Fox: menu Openbox com comandos `fox`, tint2 escuro/laranja, GTK dark, wallpaper da raposa
+- [ ] fox-firstboot troca a senha padrão do usuário `fox` no primeiro login
+- [ ] Testes do desktop aprovados (CI valida presença dos pacotes; sessão exige hardware real)
+
+**Critério de aprovação:** `startx` como usuário `fox` abre Openbox com tint2, wallpaper e menu funcionais; ações administrativas exigem sudo; console continua sendo a interface principal.
 
 ## Marco M4 — Persistência (PLANEJADO)
 - [ ] Instalador Fox USB Persistente

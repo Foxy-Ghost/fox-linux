@@ -49,6 +49,24 @@ else
     echo "  Defina-a no primeiro acesso root com: passwd root"
     echo ""
   fi
+
+  # Usuário live 'fox': o live-config cria com senha padrão 'live'
+  # (hash 8Ab05sVQ4LLps). Exigir troca no primeiro login.
+  _FOX_HASH="$(grep '^fox:' /etc/shadow 2>/dev/null | cut -d: -f2)"
+  if [ "$(id -un)" = "fox" ] && [ "${_FOX_HASH}" = "8Ab05sVQ4LLps" ]; then
+    echo ""
+    echo "  Sua senha de usuário é a padrão ('live')."
+    echo "  Defina uma senha própria agora:"
+    echo ""
+    while ! passwd; do
+      echo ""
+      echo "  Falha ao definir a senha — tente novamente."
+      echo ""
+    done
+    echo ""
+    echo "  Senha atualizada. Guarde-a bem."
+    echo ""
+  fi
 fi
 
 unset _STATE

@@ -60,9 +60,14 @@ Fox Linux é uma distribuição baseada no Debian 13 (Trixie), AMD64/x86_64, con
   após a definição. Login não-root só recebe aviso.
 
 ### Desktop (M3, opcional)
-- Openbox + tint2 + pcmanfm + terminal gráfico leve.
-- Sessão gráfica sem root; ações administrativas pedem autenticação.
-- Inicia manualmente; console continua principal.
+- Openbox + tint2 + pcmanfm + lxterminal (`fox-desktop.list.chroot`).
+- Usuário comum `fox` criado pelo live-config (`username=fox` no bootappend;
+  grupo sudo). Sessão gráfica nunca como root; ações administrativas via sudo.
+- Início manual: `startx` lê `/etc/skel/.xinitrc` (copiado ao criar o usuário)
+  e executa `openbox-session`. Console continua principal.
+- Tema Fox: `menu.xml` com comandos `fox`, tint2 escuro/laranja, GTK dark,
+  wallpaper em `/usr/share/backgrounds/fox/`.
+- fox-firstboot também troca a senha padrão do usuário `fox` no primeiro login.
 
 ### Instalador (M4-M6)
 - `fox-installer`: modos persistente, completo, mesmo pendrive.
