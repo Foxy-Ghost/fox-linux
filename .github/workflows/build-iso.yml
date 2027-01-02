@@ -82,8 +82,9 @@ jobs:
       - name: Check desktop packages (M3)
         run: |
           set -e
+          # live-build lista pacotes como "nome<TAB>versão"
           for p in openbox tint2 pcmanfm lxterminal xinit feh; do
-            if ! grep -q "^${p}$" output/live-image-amd64.packages; then
+            if ! grep -Eq "^${p}[[:space:]]" output/live-image-amd64.packages; then
               echo "ERRO: pacote do desktop ausente: $p" >&2
               exit 1
             fi
