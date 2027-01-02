@@ -6,10 +6,18 @@
 
 ## Modalidades
 
-### 1. Fox USB Persistente (M4)
-- Mantém boot Live.
-- Salva alterações em camada persistente (arquivos, configs, pacotes, rede).
-- Compatível com persistência do live-boot.
+### 1. Fox USB Persistente (M4) — IMPLEMENTADO
+
+```bash
+fox-installer persist [--iso ARQUIVO.iso] /dev/sdX
+# ou, dentro do Fox Linux booted de USB:
+fox installer
+```
+
+- Grava a ISO (ou clona o próprio USB de boot, com `--iso` omitido em sistema live) no ALVO e adiciona partição ext4 com label `fox` e `persistence.conf` (`/ union` — persiste tudo: arquivos, configs, pacotes).
+- O boot padrão já inclui `persistence persistence-label=fox`: USB criado pelo instalador persiste automaticamente; ISO "pura" (sem volume `fox`) continua volátil.
+- Segurança: exibe origem/destino (modelo, tamanho, by-id), recusa discos não-removíveis, recusa o próprio disco de boot, exige confirmação digitada (`SIM`), loga em `/var/log/fox-installer.log`.
+- Serviço `fox-persistence.service` informa no console a cada boot: `persistência: ATIVA/INATIVA`.
 
 ### 2. Fox USB Completo (M5)
 - Instalação tradicional em pendrive.

@@ -65,10 +65,14 @@ Observações: exige timeout de auto-boot nos menus (corrigido em cc31695;
 
 ## M4 — Persistência
 
-| Teste | Resultado |
-|---|---|
-| Criar USB persistente | NÃO TESTADO |
-| Arquivo/config/pacote preservados após reboot | NÃO TESTADO |
+| Teste | Resultado | Evidência |
+|---|---|---|
+| `fox-installer persist` cria USB persistente | AUTOMATIZADO (no CI, aguardando execução) | Smoke test "persistência (M4)" (loop + ISO real) |
+| USB resultante boota até o login | AUTOMATIZADO (no CI, aguardando execução) | Boot 1 do smoke test |
+| Persistência preservada após reinício | AUTOMATIZADO (no CI, aguardando execução) | Boot 2: marcador escrito no boot 1 sobrevive |
+| Recusa de disco interno | IMPLEMENTADO (RM≠1 aborta); teste unitário pendente | `installer/fox-installer` |
+| Confirmação digitada exigida | IMPLEMENTADO; CI usa FOX_INSTALLER_ASSUME_YES | `installer/fox-installer` |
+| Hardware real (pendrive) | VALIDAÇÃO MANUAL PENDENTE | - |
 
 ## M5/M6 — Instalação completa / mesmo USB
 

@@ -6,6 +6,13 @@ Formato baseado em Keep a Changelog (adaptado).
 
 ## [Unreleased]
 
+### Adicionado (2027-01-02 — M4)
+- `fox-installer persist`: cria USB persistente (grava ISO + partição ext4 label `fox` com `persistence.conf`).
+- Bootappend padrão com `persistence persistence-label=fox` (ISO pura segue volátil).
+- Serviço `fox-persistence.service`: informa no console se a persistência está ATIVA a cada boot.
+- CI: smoke test de persistência — cria "USB" (loop), boota 2× e valida que marcador escrito no boot 1 sobrevive.
+- `fox installer` agora executa o fox-installer real.
+
 ### Adicionado (2027-01-01 — M3)
 - Desktop opcional: Openbox + tint2 + pcmanfm + lxterminal + feh (lista `fox-desktop`).
 - Usuário `fox` (live-config, grupo sudo) para sessão gráfica sem root (`startx`).

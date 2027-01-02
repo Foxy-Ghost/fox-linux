@@ -1,0 +1,13 @@
+[Unit]
+Description=Fox Linux — status de persistência no boot
+After=local-fs.target
+ConditionPathIsDirectory=/run/live
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/fox-persistence-check
+RemainAfterExit=yes
+StandardOutput=journal
+
+[Install]
+WantedBy=multi-user.target
