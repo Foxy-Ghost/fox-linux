@@ -56,7 +56,7 @@ Observações: exige timeout de auto-boot nos menus (corrigido em cc31695;
 
 | Teste | Resultado | Evidência |
 |---|---|---|
-| Pacotes desktop na ISO | AUTOMATIZADO (no CI, aguardando execução) | Step "Check desktop packages (M3)" no workflow |
+| Pacotes desktop na ISO | VALIDADO | [Run 53285602081](https://github.com/Foxy-Ghost/fox-linux/actions/runs/53285602081) — step "Check desktop packages": openbox/tint2/pcmanfm/lxterminal/xinit/feh presentes; ISO 997 MB |
 | Openbox inicia (startx, usuário fox) | VALIDAÇÃO MANUAL PENDENTE | - |
 | Menu/barra/wallpaper funcionam | VALIDAÇÃO MANUAL PENDENTE | - |
 | Ações administrativas pedem sudo | VALIDAÇÃO MANUAL PENDENTE | - |
