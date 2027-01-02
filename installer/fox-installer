@@ -1,0 +1,210 @@
+#!/usr/bin/env bash
+# fox-installer — Instalador Fox USB (M4+)
+# Segurança (docs/installation/INSTALLER.md):
+#  - discos identificados por atributos estáveis; exibidos antes de qualquer ação
+#  - discos internos são RECUSADOS (apenas USB removível ou, em teste, loop)
+#  - confirmação digitada obrigatória para ações destrutivas
+#  - nunca grava no dispositivo de origem (boot)
+set -euo pipefail
+
+VERSION="0.1.0-dev"
+PERSIST_LABEL="fox"
+LOGFILE="/var/log/fox-installer.log"
+
+log()  { printf '[fox-installer] %s\n' "$*" | tee -a "$LOGFILE" 2>/dev/null || printf '[fox-installer] %s\n' "$*"; }
+die()  { log "ERRO: $*"; exit 1; }
+
+usage() {
+  cat <<'USAGE'
+Uso: fox-installer <comando> [opções]
+
+Comandos:
+  persist [--iso ARQUIVO.iso] ALVO
+      Cria um USB Fox persistente: grava a ISO no ALVO e adiciona uma
+      partição de persistência (label "fox"). O USB resultante boota o
+      sistema Live e preserva arquivos/configs/pacotes entre boots.
+
+      ALVO é o dispositivo inteiro (ex.: /dev/sdb), NUNCA uma partição.
+      Sem --iso, clona o dispositivo de boot atual (requer sistema live).
+
+Opções:
+  --iso ARQUIVO    imagem ISO de origem
+  --label NOME     label da partição de persistência (padrão: fox)
+
+Exemplos:
+  fox-installer persist --iso fox-linux.iso /dev/sdb
+  fox-installer persist /dev/sdc
+
+Variáveis de ambiente (uso em CI/teste):
+  FOX_INSTALLER_ASSUME_YES=1   pula a confirmação digitada
+  FOX_INSTALLER_ALLOW_LOOP=1    permite dispositivos loop (testes)
+USAGE
+}
+
+# ---------- helpers ----------
+
+confirm_typed() {
+  if [ "${FOX_INSTALLER_ASSUME_YES:-0}" = "1" ]; then
+    log "(confirmação automática — FOX_INSTALLER_ASSUME_YES)"
+    return 0
+  fi
+  printf 'Digite SIM para continuar (qualquer outra coisa aborta): '
+  read -r REPLY
+  [ "$REPLY" = "SIM" ] || die "abortado pelo usuário"
+}
+
+partition_suffix() {
+  case "$1" in
+    *[0-9]) printf 'p%s' "$2" ;;
+    *)      printf '%s'  "$2" ;;
+  esac
+}
+
+device_summary() {
+  local dev="$1"
+  lsblk -ndo PATH,TYPE,RM,SIZE,MODEL,TRAN "$dev" 2>/dev/null || true
+  lsblk -dno PATH "$dev" 2>/dev/null | while read -r d; do
+    for idpath in /dev/disk/by-id/*; do
+      [ "$(readlink -f "$idpath")" = "$(readlink -f "$d")" ] && printf '   by-id: %s\n' "$idpath" && break
+    done || true
+  done
+}
+
+# origem da ISO: --iso, ou clona o dispositivo de boot live
+resolve_source() {
+  if [ -n "${OPT_ISO:-}" ]; then
+    [ -r "$OPT_ISO" ] || die "ISO não encontrada ou ilegível: $OPT_ISO"
+    ISO="$OPT_ISO"
+    return
+  fi
+  local medium dev parent
+  medium=/run/live/medium
+  [ -d "$medium" ] || die "sem --iso e fora de sistema live: informe --iso ARQUIVO.iso"
+  dev="$(findmnt -n -o SOURCE "$medium" 2>/dev/null || true)"
+  [ -n "$dev" ] || die "não foi possível identificar a mídia de boot"
+  case "$dev" in
+    /dev/sr*) ISO="$dev" ;;                                  # CD/DVD: imagem híbrida direto
+    *) parent="$(lsblk -no PKNAME "$dev" 2>/dev/null || true)"
+       [ -n "$parent" ] && ISO="/dev/$parent" || die "não foi possível achar o disco de origem de $dev" ;;
+  esac
+}
+
+# ---------- persist (M4) ----------
+
+cmd_persist() {
+  local target="${1:-}"
+  [ -n "$target" ] || die "informe o dispositivo ALVO (ex.: /dev/sdb). Use: fox-installer persist --help"
+
+  resolve_source
+
+  [ -b "$target" ] || die "ALVO não é um dispositivo de bloco: $target"
+  local typer rm
+  typer="$(lsblk -ndo TYPE "$target" 2>/dev/null || true)"
+  rm="$(lsblk -ndo RM "$target" 2>/dev/null || true)"
+  [ "$typer" = "disk" ] || die "ALVO deve ser o disco inteiro, não uma partição ($target é '$typer')"
+
+  # discos internos: recusados. Exceção: loop (apenas em teste, com autorização)
+  if [ "$typer" = "loop" ]; then
+    [ "${FOX_INSTALLER_ALLOW_LOOP:-0}" = "1" ] || die "dispositivo loop exige FOX_INSTALLER_ALLOW_LOOP=1 (uso em teste)"
+  elif [ "$rm" != "1" ]; then
+    die "recusado: $target não parece removível (RM=$rm). Discos internos NUNCA são alvo."
+  fi
+
+  # nunca o próprio disco de origem
+  if [ "$(readlink -f "$ISO")" = "$(readlink -f "$target")" ] || [ "$(readlink -f "$target")" = "$(readlink -f "$ISO" 2>/dev/null || echo '')" ]; then
+    die "ALVO é o dispositivo de origem do boot — abortado"
+  fi
+
+  # montado?
+  if lsblk -rno MOUNTPOINT "$target" 2>/dev/null | grep -qE '.+'; then
+    die "ALVO tem partições montadas — desmonte antes"
+  fi
+
+  # tamanho
+  local iso_size target_size
+  if [ -f "$ISO" ]; then iso_size=$(stat -c %s "$ISO"); else iso_size=$(blockdev --getsize64 "$ISO" 2>/dev/null || echo 0); fi
+  target_size=$(blockdev --getsize64 "$target" 2>/dev/null || echo 0)
+  [ "$target_size" -gt $((iso_size + 131072000)) ] || die "ALVO pequeno demais: precisa de ISO + ~128 MB livres (alvo: ${target_size} B, ISO: ${iso_size} B)"
+
+  echo "================ FOX INSTALLER — persist ================"
+  echo "Origem : $ISO ($((iso_size / 1024 / 1024)) MB)"
+  echo "Destino: $target — TODOS OS DADOS SERÃO APAGADOS"
+  device_summary "$target"
+  echo "Será criado: 1 partição de persistência ext4 (label '$PERSIST_LABEL')"
+  echo "========================================================="
+  confirm_typed
+
+  log "gravando ISO em $target (dd)"
+  dd if="$ISO" of="$target" bs=4M conv=fsync status=progress 2>&1 | tee -a "$LOGFILE" 2>/dev/null || log "dd concluído"
+
+  # reler tabela de partições
+  partx --update "$target" 2>/dev/null || blockdev --rereadpt "$target" 2>/dev/null || true
+  sleep 2
+
+  # início da nova partição: fim da última existente + alinhamento 1 MiB
+  local max_end=0 start size end
+  while read -r start size; do
+    end=$((start + size))
+    [ "$end" -gt "$max_end" ] && max_end=$end
+  done < <(sfdisk --dump "$target" 2>/dev/null | grep -oE 'start=[[:space:]]*[0-9]+, size=[[:space:]]*[0-9]+' | sed 's/[^0-9]/ /g')
+  [ "$max_end" -gt 0 ] || die "não foi possível ler a tabela de partições de $target"
+  local new_start=$((max_end + 2048))
+
+  log "criando partição de persistência a partir do setor $new_start"
+  printf 'start=%s, type=83\n' "$new_start" | sfdisk --append "$target" >> "$LOGFILE" 2>&1
+  partx --update "$target" 2>/dev/null || true
+
+  local part="${target}$(partition_suffix "$target" 3)"
+  local i
+  for i in 1 2 3 4 5; do
+    [ -b "$part" ] && break
+    sleep 1
+    partx --update "$target" 2>/dev/null || true
+  done
+  [ -b "$part" ] || die "partição $part não apareceu"
+
+  log "formatando $part como ext4 (label $PERSIST_LABEL)"
+  mkfs.ext4 -F -q -L "$PERSIST_LABEL" "$part" >> "$LOGFILE" 2>&1
+
+  local mnt
+  mnt="$(mktemp -d)"
+  mount "$part" "$mnt"
+  printf '/ union\n' > "$mnt/persistence.conf"
+  umount "$mnt"
+  rmdir "$mnt"
+  sync
+
+  echo
+  log "PRONTO: USB persistente criado em $target"
+  log "  - Boote pelo USB: as alterações serão salvas automaticamente."
+  log "  - A ISO de origem não é modificada; o destino pode ser recriado quando quiser."
+}
+
+# ---------- main ----------
+
+main() {
+  local cmd="${1:-help}"
+  shift || true
+  case "$cmd" in
+    help|-h|--help) usage ;;
+    persist)
+      OPT_ISO=""
+      while [ $# -gt 0 ]; do
+        case "$1" in
+          --iso) OPT_ISO="${2:-}"; shift 2 ;;
+          --iso=*) OPT_ISO="${1#*=}"; shift ;;
+          --label) PERSIST_LABEL="${2:-fox}"; shift 2 ;;
+          --label=*) PERSIST_LABEL="${1#*=}"; shift ;;
+          --help|-h) usage; exit 0 ;;
+          *) break ;;
+        esac
+      done
+      cmd_persist "$@" ;;
+    *)
+      echo "Comando desconhecido: $cmd" >&2
+      usage >&2
+      exit 2 ;;
+  esac
+}
+
+main "$@"

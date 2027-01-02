@@ -31,9 +31,14 @@
 
 **Critério de aprovação:** `startx` como usuário `fox` abre Openbox com tint2, wallpaper e menu funcionais; ações administrativas exigem sudo; console continua sendo a interface principal.
 
-## Marco M4 — Persistência (PLANEJADO)
-- [ ] Instalador Fox USB Persistente
-- [ ] Persistência preservada após reinício (BIOS/UEFI)
+## Marco M4 — Persistência (EM DESENVOLVIMENTO)
+- [x] Instalador Fox USB Persistente (`fox-installer persist`)
+- [x] Partição de persistência compatível com live-boot (label `fox`, `persistence.conf`)
+- [x] Boot com `persistence persistence-label=fox` no bootappend padrão
+- [x] Serviço de status: informa no console se a persistência está ativa
+- [ ] Persistência preservada após reinício (BIOS/UEFI) — CI valida com 2 boots; hardware real pendente
+
+**Critério de aprovação:** `fox-installer persist` cria USB que boota e preserva arquivos entre reinícios; CI valida com boot duplo (marcador persiste); teste em pendrive real pendente de autorização.
 
 ## Marco M5 — Instalação completa (PLANEJADO)
 - [ ] Instalador Fox USB Completo

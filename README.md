@@ -42,8 +42,8 @@ O Fox Linux é uma distribuição própria, baseada no **Debian 13 (Trixie)**, c
 |:---:|---|:---:|
 | **M1** | ISO que inicializa em BIOS + UEFI | 🟢 ~90% — [validado no CI](https://github.com/Foxy-Ghost/fox-linux/actions/runs/52927896654); falta hardware real |
 | **M2** | Root com senha, rede, `toram`, Fox Terminal | 🟢 no CI ([boot toram validado](https://github.com/Foxy-Ghost/fox-linux/actions/runs/53122710250)); senha root/Wi-Fi exigem hardware real |
-| **M3** | Desktop Openbox opcional (`startx`) | 🟡 em desenvolvimento — no ISO, aguardando CI |
-| **M4** | Persistência no USB | ⚪ planejado |
+| **M3** | Desktop Openbox opcional (`startx`) | 🟢 no ISO ([validado no CI](https://github.com/Foxy-Ghost/fox-linux/actions/runs/53285602081)); sessão exige hardware real |
+| **M4** | Persistência no USB | 🟡 em desenvolvimento — `fox-installer persist` + boot duplo no CI |
 | **M5** | Instalação completa em USB | ⚪ planejado |
 | **M6** | Instalação no mesmo pendrive de boot | ⚪ planejado |
 
@@ -58,7 +58,8 @@ O Fox Linux é uma distribuição própria, baseada no **Debian 13 (Trixie)**, c
 | 🌐 | Rede (Wi-Fi/Ethernet via NetworkManager) | 🟡 no ISO; Wi-Fi exige hardware real |
 | 🐏 | Live em RAM (`toram`) — USB removível após boot | 🟢 [validado no CI](https://github.com/Foxy-Ghost/fox-linux/actions/runs/53122710250) |
 | 🖥️ | Desktop Openbox opcional (tint2 + pcmanfm + lxterminal, tema raposa) | 🟡 no ISO (M3); sessão exige hardware real |
-| 💾 | Instalador USB (persistente / completo / mesmo USB) | ⚪ M4–M6 |
+| 💾 | Instalador USB (`fox-installer persist` — USB persistente) | 🟡 M4 em desenvolvimento; validação de boot duplo no CI |
+| 🧯 | Instalador seguro: recusa disco interno, confirmação digitada, nunca grava na origem | 🟢 implementado |
 
 ## 🧬 Identidade
 
@@ -97,6 +98,7 @@ fox-linux/
 ├── build/          # live-build, listas de pacotes, hooks, bootloaders
 ├── fox-terminal/   # comandos fox, firstboot e configuração do terminal
 ├── desktop/        # skel do Openbox/tint2/GTK + wallpaper (M3)
+├── installer/      # fox-installer + persistência (M4)
 ├── branding/       # logo, arte ASCII, paleta de cores
 ├── docs/           # arquitetura, instalação, segurança, testes, decisões
 ├── scripts/        # build e sync de config (fonte única)

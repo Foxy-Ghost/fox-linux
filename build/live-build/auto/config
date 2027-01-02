@@ -10,7 +10,7 @@ lb config noauto \
   --architectures amd64 \
   --archive-areas "main contrib non-free non-free-firmware" \
   --debian-installer none \
-  --bootappend-live "boot=live components hostname=foxlinux username=fox locales=pt_BR.UTF-8 keyboard-layouts=br console=tty0 console=ttyS0,115200n8" \
+  --bootappend-live "boot=live components hostname=foxlinux username=fox persistence persistence-label=fox locales=pt_BR.UTF-8 keyboard-layouts=br console=tty0 console=ttyS0,115200n8" \
   --bootappend-live-failsafe "boot=live components memtest noapic noapm nodma nomce nosmp nosplash vga=788" \
   --bootloaders "syslinux,grub-efi" \
   --binary-images iso-hybrid \

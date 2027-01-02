@@ -25,6 +25,7 @@ jobs:
             grub-pc-bin grub-efi-amd64-bin grub-efi-ia32-bin \
             mtools dosfstools isolinux syslinux-common \
             qemu-system-x86 ovmf \
+            e2fsprogs util-linux \
             git ca-certificates curl findutils
 
       - name: Checkout
@@ -176,6 +177,44 @@ jobs:
           fi
           echo "PASS: boot toram chegou ao login"
 
+      # M4: valida o fox-installer persist de ponta a ponta — cria um "USB"
+      # persistente (loop), boota o resultado DUAS vezes e confere que o
+      # marcador escrito no boot 1 sobrevive ao boot 2 (persistência real).
+      - name: Smoke test - persistência (M4)
+        run: |
+          set -x
+          export FOX_INSTALLER_ASSUME_YES=1 FOX_INSTALLER_ALLOW_LOOP=1
+          truncate -s 2G /tmp/foxusb.img
+          LOOP="$(losetup -f --show /tmp/foxusb.img)"
+          echo "loop: $LOOP"
+          bash installer/fox-installer persist --iso output/live-image-amd64.hybrid.iso "$LOOP" || { losetup -d "$LOOP"; exit 1; }
+          sfdisk --dump "$LOOP" || true
+          losetup -d "$LOOP"
+
+          echo "== Boot 1 (cria o marcador) =="
+          timeout 360 qemu-system-x86_64 \
+            -m 2048 \
+            -drive file=/tmp/foxusb.img,format=raw \
+            -display none \
+            -serial file:serial-persist1.log \
+            -no-reboot \
+            -nic none || true
+          tail -n 8 serial-persist1.log || true
+          grep -q "login:" serial-persist1.log || { echo "ERRO: boot 1 não chegou ao login" >&2; exit 1; }
+          grep -q "ATIVA" serial-persist1.log || { echo "ERRO: boot 1 sem persistência ativa" >&2; exit 1; }
+
+          echo "== Boot 2 (marcador persistiu?) =="
+          timeout 360 qemu-system-x86_64 \
+            -m 2048 \
+            -drive file=/tmp/foxusb.img,format=raw \
+            -display none \
+            -serial file:serial-persist2.log \
+            -no-reboot \
+            -nic none || true
+          tail -n 8 serial-persist2.log || true
+          grep -q "FOX-PERSISTENCE-OK" serial-persist2.log || { echo "ERRO: marcador NÃO persistiu entre boots" >&2; exit 1; }
+          echo "PASS: persistência validada em 2 boots (M4)"
+
       - name: Upload serial logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -185,4 +224,6 @@ jobs:
             serial-bios.log
             serial-uefi.log
             serial-toram.log
+            serial-persist1.log
+            serial-persist2.log
           if-no-files-found: ignore

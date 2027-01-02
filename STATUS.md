@@ -19,6 +19,15 @@
 - Deduplicação de arquivos concluída: fontes únicas em `build/` e `fox-terminal/`; `config/` do live-build é gerado por `scripts/build/sync-config.sh`.
 - Pendência atual: validar boot em hardware real (BIOS e UEFI) — depende de ação manual.
 
+## Atualização (2027-01-02 — M4 em desenvolvimento)
+
+- **M4 iniciado:** `fox-installer persist` (instalador de USB persistente com
+  todas as salvaguardas do INSTALLER.md), bootappend com
+  `persistence persistence-label=fox`, serviço de status no boot e smoke test
+  de boot duplo no CI.
+- M3 mergeado (`cc110c5`): desktop Openbox + tema Fox no ISO (997 MB,
+  pacotes validados no CI).
+
 ## Atualização (2027-01-01 — M2 em desenvolvimento)
 
 - **M2 iniciado:** fox-firstboot (senha de root obrigatória no primeiro login

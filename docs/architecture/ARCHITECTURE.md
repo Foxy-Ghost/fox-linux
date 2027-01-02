@@ -41,7 +41,10 @@ Fox Linux é uma distribuição baseada no Debian 13 (Trixie), AMD64/x86_64, con
 ### Sistema de arquivos (M2/M4)
 - SquashFS: base somente leitura.
 - OverlayFS + tmpfs: camada gravável temporária (perde ao desligar).
-- Persistência (M4): partição/arquivo persistente compatível com live-boot.
+- Persistência (M4): partição ext4 com label `fox` e `persistence.conf`
+  (`/ union`), criada pelo `fox-installer persist` e ativada pelo bootappend
+  padrão (`persistence persistence-label=fox`). Sem volume `fox`, o boot é
+  idêntico ao volátil.
 
 ### Serviços (M2)
 - systemd com serviços mínimos.

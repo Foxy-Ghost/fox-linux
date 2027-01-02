@@ -36,6 +36,18 @@ if [ -f "$ROOT_DIR/desktop/wallpaper/fox-wallpaper.png" ]; then
   cp -v "$ROOT_DIR"/desktop/wallpaper/fox-wallpaper.png "$CONFIG/includes.chroot/usr/share/backgrounds/fox/"
 fi
 
+# Instalador Fox USB (M4) e serviço de persistência
+if [ -f "$ROOT_DIR/installer/fox-installer" ]; then
+  mkdir -p "$CONFIG/includes.chroot/usr/local/bin" "$CONFIG/includes.chroot/usr/local/sbin"
+  cp -v "$ROOT_DIR"/installer/fox-installer "$CONFIG/includes.chroot/usr/local/bin/fox-installer"
+  cp -v "$ROOT_DIR"/installer/persistence/fox-persistence-check.sh "$CONFIG/includes.chroot/usr/local/sbin/fox-persistence-check"
+  mkdir -p "$CONFIG/includes.chroot/etc/systemd/system"
+  cp -v "$ROOT_DIR"/installer/persistence/fox-persistence.service "$CONFIG/includes.chroot/etc/systemd/system/"
+  mkdir -p "$CONFIG/includes.chroot/etc/systemd/system/multi-user.target.wants"
+  ln -sfn ../fox-persistence.service \
+    "$CONFIG/includes.chroot/etc/systemd/system/multi-user.target.wants/fox-persistence.service"
+fi
+
 # Bootloaders: overrides de config (auto-boot timeout, etc.)
 if [ -d "$ROOT_DIR/build/bootloaders" ]; then
   mkdir -p "$CONFIG/bootloaders"
