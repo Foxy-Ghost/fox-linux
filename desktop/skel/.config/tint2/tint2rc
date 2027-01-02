@@ -1,0 +1,47 @@
+# Fox Linux — tint2 (tema escuro com laranja)
+# Barra inferior: lançadores, janelas e relógio
+
+#---- Painel
+panel_items = LTSC
+panel_position = bottom center
+panel_size = 100% 28
+panel_margin = 0 0
+panel_padding = 8 0 8
+panel_background_color = #1C1917 90
+panel_border_width = 1
+panel_border_color = #F97316 40
+panel_window_name = Fox Linux
+
+#---- Lançadores
+launcher_padding = 4 2
+launcher_icon_size = 20
+launcher_background_color = #1C1917 0
+launcher_hover_background_color = #292524 100
+launcher_item_app = lxterminal.desktop
+launcher_item_app = pcmanfm.desktop
+
+#---- Janelas (tarefas)
+task_text = 1
+task_icon = 12 12
+task_font = Sans 9
+task_font_color = #E7E5E4 100
+task_background_color = #1C1917 0
+task_active_font_color = #F97316 100
+task_active_background_color = #292524 100
+task_maximum_size = 160 28
+
+#---- Bandeja (systray)
+systray_padding = 4 2 2
+systray_background_color = #1C1917 0
+
+#---- Relógio
+time1_format = %a %d %b  %H:%M
+time1_font = Sans 9
+clock_font_color = #F97316 100
+clock_padding = 6 0
+clock_background_color = #1C1917 0
+clock_tooltip_format = %A %d de %B de %Y
+
+#---- Mouse
+mouse_middle = none
+mouse_right = toggle

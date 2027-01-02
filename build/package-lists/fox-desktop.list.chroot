@@ -1,0 +1,13 @@
+# Fox Linux desktop (M3) — Openbox opcional, iniciado com startx
+xorg
+xinit
+xserver-xorg-video-all
+xserver-xorg-input-all
+dbus-x11
+openbox
+tint2
+pcmanfm
+lxterminal
+feh
+fonts-dejavu
+adwaita-icon-theme

@@ -6,6 +6,14 @@ Formato baseado em Keep a Changelog (adaptado).
 
 ## [Unreleased]
 
+### Adicionado (2027-01-01 — M3)
+- Desktop opcional: Openbox + tint2 + pcmanfm + lxterminal + feh (lista `fox-desktop`).
+- Usuário `fox` (live-config, grupo sudo) para sessão gráfica sem root (`startx`).
+- Tema Fox no desktop: menu Openbox com comandos `fox`, tint2 escuro/laranja, GTK dark, wallpaper.
+- fox-firstboot troca a senha padrão do usuário `fox` no primeiro login.
+- CI: step "Check desktop packages" garante os pacotes do desktop na ISO.
+- README: renderização da arte da raposa corrigida (bloco de código).
+
 ### Adicionado (2027-01-01 — M2)
 - fox-firstboot: senha de root obrigatória no primeiro login interativo (sem senha fixa).
 - Entrada "toram" (carrega na RAM; USB removível) nos menus BIOS e UEFI.
